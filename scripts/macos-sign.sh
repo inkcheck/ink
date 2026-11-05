@@ -2,8 +2,8 @@
 # Signs and notarizes a darwin binary with credentials from the login keychain.
 # Called from the goreleaser build post hook: macos-sign.sh <os> <path> <snapshot>
 #
-# One-time setup:
-#   xcrun notarytool store-credentials ink-notary \
+# One-time setup (shared with inkcheck/inkcheck):
+#   xcrun notarytool store-credentials inkcheck-notary \
 #     --apple-id <apple-id> --team-id F34DLG5JYF --password <app-specific-password>
 set -eu
 
@@ -15,7 +15,7 @@ snapshot=$3
 [ "$snapshot" = true ] && exit 0
 
 identity=${MACOS_SIGN_IDENTITY:-Developer ID Application}
-profile=${MACOS_NOTARY_PROFILE:-ink-notary}
+profile=${MACOS_NOTARY_PROFILE:-inkcheck-notary}
 
 codesign --force --timestamp --options runtime --sign "$identity" "$path"
 codesign --verify --strict "$path"
